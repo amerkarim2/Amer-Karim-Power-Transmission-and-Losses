@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-power-transmission-and-losses",
+  "version": "1.0.0",
+  "description": "Power transmission in Arabic: the current a line carries, the power it loses, why raising the voltage cuts the loss, and the voltage a target loss needs",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "power transmission", "transformer", "losses", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
