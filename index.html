@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · نقل الكهرباء والفقد في الخطوط</title>
+<meta name="description" content="نقل الكهرباء: التيار في الخط، والفقد في القدرة، وليه رفع الجهد بيقلل الفقد، والجهد اللازم لنسبة فقد معينة.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3e4348; --dim:#7e858b; --steel:#3f7fa8; --copper:#a8622f; --line:rgba(160,175,185,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #dcebf7 0%, rgba(220,235,247,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f8e8db 0%, rgba(248,232,219,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f2f7fa 0%, rgba(242,247,250,0) 65%),
+      linear-gradient(180deg, #fcfdff 0%, #f7f9fb 52%, #fdf9f5 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--steel); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,165,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--copper); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:108px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(63,127,168,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.five { grid-template-columns:repeat(5,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5460; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--steel); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· نقل الكهرباء</span></h1>
+  <p class="sub">القدرة بتتنقل بجهد عالي عشان التيار يبقى صغير، والفقد في الخط بيتناسب مع مربع التيار، فرفع الجهد بيقل الفقد بسرعة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. الفقد في الخط</h2>
+    <p class="formula ltr">I = P / V , P_loss = I² R</p>
+    <p class="hint">القدرة المنقولة بالوات، وجهد الخط بالفولت، ومقاومة الخط بالأوم.</p>
+    <div class="row">
+      <span class="field"><label for="p1">القدرة (W)</label><input type="number" id="p1" value="100000" step="1000"></span>
+      <span class="field"><label for="v1">الجهد (V)</label><input type="number" id="v1" value="11000" step="1000"></span>
+      <span class="field"><label for="r1">المقاومة (Ω)</label><input type="number" id="r1" value="4" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">التيار (A)</div><div class="v" id="curOut">-</div></div>
+      <div class="cell"><div class="k">الفقد (W)</div><div class="v" id="lossOut">-</div></div>
+      <div class="cell"><div class="k">نسبة الفقد (%)</div><div class="v" id="pctOut">-</div></div>
+      <div class="cell"><div class="k">الواصل (W)</div><div class="v" id="delOut">-</div></div>
+      <div class="cell"><div class="k">الجهد (V)</div><div class="v" id="volOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. رفع الجهد</h2>
+    <p class="formula ltr">P_loss ∝ 1 / V²</p>
+    <p class="hint">نفس القدرة ونفس المقاومة، بجهدين مختلفين.</p>
+    <div class="row">
+      <span class="field"><label for="p2">القدرة (W)</label><input type="number" id="p2" value="100000" step="1000"></span>
+      <span class="field"><label for="vl">الجهد الأول (V)</label><input type="number" id="vl" value="11000" step="1000"></span>
+      <span class="field"><label for="vh">الجهد الأعلى (V)</label><input type="number" id="vh" value="33000" step="1000"></span>
+      <span class="field"><label for="r2">المقاومة (Ω)</label><input type="number" id="r2" value="4" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">الفقد الأول (W)</div><div class="v" id="lowOut">-</div></div>
+      <div class="cell"><div class="k">الفقد بعد الرفع (W)</div><div class="v" id="highOut">-</div></div>
+      <div class="cell"><div class="k">نسبة التحسن</div><div class="v" id="ratioOut">-</div></div>
+      <div class="cell"><div class="k">الموفَّر (W)</div><div class="v" id="saveOut">-</div></div>
+      <div class="cell"><div class="k">نسبة الفقد بعد الرفع (%)</div><div class="v" id="hpOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. الجهد اللازم</h2>
+    <p class="formula ltr">V = √(P R / f)</p>
+    <p class="hint">عايز الفقد يبقى نسبة معينة من القدرة؟ ده الجهد اللي محتاجه.</p>
+    <div class="row">
+      <span class="field"><label for="p3">القدرة (W)</label><input type="number" id="p3" value="100000" step="1000"></span>
+      <span class="field"><label for="r3">المقاومة (Ω)</label><input type="number" id="r3" value="4" step="1"></span>
+      <span class="field"><label for="want">النسبة (%)</label><input type="number" id="want" value="1" step="0.5"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الجهد اللازم (V)</div><div class="v" id="needOut">-</div></div>
+      <div class="cell"><div class="k">التيار (A)</div><div class="v" id="needCurOut">-</div></div>
+      <div class="cell"><div class="k">الفقد (W)</div><div class="v" id="needLossOut">-</div></div>
+      <div class="cell"><div class="k">النسبة المطلوبة (%)</div><div class="v" id="wantOut">-</div></div>
+    </div>
+    <div class="msg" id="msg3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Transmission.lineLoss(Number($('p1').value), Number($('v1').value), Number($('r1').value));
+      $('curOut').innerHTML = '<b>' + fmt(r.current) + '</b>';
+      $('lossOut').textContent = fmt(r.loss);
+      $('pctOut').textContent = fmt(r.percent);
+      $('delOut').textContent = fmt(r.delivered);
+      $('volOut').textContent = fmt(Number($('v1').value));
+      note('msg1', 'الخط بيشيل ' + iso(fmt(r.current) + ' A') + '، فبيفقد ' + iso(fmt(r.loss) + ' W') + ' أي ' + iso(fmt(r.percent) + '%') + '، والواصل ' + iso(fmt(r.delivered) + ' W') + '.');
+    } catch (e) { clear(['curOut', 'lossOut', 'pctOut', 'delOut', 'volOut'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = Transmission.raiseVoltage(Number($('p2').value), Number($('vl').value), Number($('vh').value), Number($('r2').value));
+      $('lowOut').innerHTML = '<b>' + fmt(r.lowLoss) + '</b>';
+      $('highOut').textContent = fmt(r.highLoss);
+      $('ratioOut').textContent = fmt(r.ratio);
+      $('saveOut').textContent = fmt(r.saved);
+      $('hpOut').textContent = fmt(r.highPercent);
+      note('msg2', 'الرفع من ' + iso(fmt(r.voltageRatio) + ' مرة') + ' قلل الفقد ' + iso(fmt(r.ratio) + ' مرة') + '، من ' + iso(fmt(r.lowLoss) + ' W') + ' لـ ' + iso(fmt(r.highLoss) + ' W') + '.');
+    } catch (e) { clear(['lowOut', 'highOut', 'ratioOut', 'saveOut', 'hpOut'], 'msg2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = Transmission.voltageForLoss(Number($('p3').value), Number($('r3').value), Number($('want').value));
+      $('needOut').innerHTML = '<b>' + fmt(r.voltage) + '</b>';
+      $('needCurOut').textContent = fmt(r.current);
+      $('needLossOut').textContent = fmt(r.loss);
+      $('wantOut').textContent = fmt(r.wantedPercent);
+      note('msg3', 'عشان الفقد يبقى ' + iso(fmt(r.wantedPercent) + '%') + ' محتاج جهد ' + iso(fmt(r.voltage) + ' V') + '، والتيار يبقى ' + iso(fmt(r.current) + ' A') + '.');
+    } catch (e) { clear(['needOut', 'needCurOut', 'needLossOut', 'wantOut'], 'msg3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['p1', 'v1', 'r1', 'p2', 'vl', 'vh', 'r2', 'p3', 'r3', 'want'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
